@@ -227,6 +227,12 @@ export default function Auv3DCanvas({ pitch, roll, heaveAmp, altitude, surge }) 
           window.addEventListener('mouseup', onMouseUp);
         }
 
+        cleanupListeners = () => {
+          if (canvasEl) canvasEl.removeEventListener('mousedown', onMouseDown);
+          window.removeEventListener('mousemove', onMouseMove);
+          window.removeEventListener('mouseup', onMouseUp);
+        };
+
         // Render Loop
         let timeAcc = 0;
         const renderLoop = () => {
@@ -255,7 +261,10 @@ export default function Auv3DCanvas({ pitch, roll, heaveAmp, altitude, surge }) 
       })
       .catch((err) => console.error('Three.js load error:', err));
 
+    let cleanupListeners = null;
+
     return () => {
+      if (cleanupListeners) cleanupListeners();
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
       if (renderer) renderer.dispose();
     };

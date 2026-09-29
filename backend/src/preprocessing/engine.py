@@ -1,6 +1,5 @@
 import cv2
 import numpy as np
-from scipy.signal import wiener
 
 class PreprocessingEngine:
     def __init__(self, clip_limit=2.0, tile_grid_size=(8, 8)):
